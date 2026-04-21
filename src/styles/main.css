@@ -1,0 +1,399 @@
+/* ============================================================
+   AXIOMWAR — MAIN STYLESHEET
+   Dark time-chess aesthetic
+   ============================================================ */
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #1a1a24;
+  --border: #2a2a3a;
+  --accent: #7c3aed;
+  --accent2: #06b6d4;
+  --danger: #ef4444;
+  --gold: #f59e0b;
+  --text: #e2e8f0;
+  --text-dim: #64748b;
+  --white-sq: #c8b89a;
+  --black-sq: #4a3728;
+  --white-sq-hover: #d4c4a8;
+  --black-sq-hover: #5a4738;
+  --highlight: rgba(124, 58, 237, 0.45);
+  --past-tint: rgba(6, 182, 212, 0.12);
+  --future-tint: rgba(245, 158, 11, 0.12);
+  --selected: rgba(124, 58, 237, 0.7);
+  --legal-dot: rgba(124, 58, 237, 0.5);
+  --prophesy-sq: rgba(245, 158, 11, 0.5);
+  --cell: 72px;
+  --mini-cell: 34px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HUD ── */
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+#logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  text-shadow: 0 0 20px var(--accent);
+  white-space: nowrap;
+}
+
+#paradox-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+#paradox-bar {
+  width: 120px;
+  height: 8px;
+  background: var(--surface2);
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+#paradox-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent2), var(--danger));
+  border-radius: 4px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+#paradox-value { color: var(--text); font-weight: 700; min-width: 36px; }
+
+#tokens { display: flex; gap: 10px; margin-left: auto; }
+
+.token-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  transition: all 0.2s;
+}
+
+.token-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: rgba(124,58,237,0.15);
+}
+
+.token-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.token-btn.active {
+  border-color: var(--accent);
+  background: rgba(124,58,237,0.3);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.token-btn span {
+  background: var(--accent);
+  color: white;
+  border-radius: 10px;
+  padding: 1px 7px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+#turn-indicator {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+/* ── GAME AREA ── */
+#game-area {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  flex: 1;
+}
+
+/* ── TIMELINES (mini boards) ── */
+aside {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  min-width: 160px;
+}
+
+aside h3 {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+#timeline-past { border-color: var(--accent2); background: color-mix(in srgb, var(--surface) 85%, var(--accent2)); }
+#timeline-future { border-color: var(--gold); background: color-mix(in srgb, var(--surface) 85%, var(--gold)); }
+
+.timeline-label {
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* ── MINI BOARD ── */
+.mini-board {
+  display: grid;
+  grid-template-columns: repeat(8, var(--mini-cell));
+  grid-template-rows: repeat(8, var(--mini-cell));
+  border: 1px solid var(--border);
+}
+
+.mini-board .sq {
+  width: var(--mini-cell);
+  height: var(--mini-cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.mini-board .sq.light { background: var(--white-sq); }
+.mini-board .sq.dark  { background: var(--black-sq); }
+.mini-board .sq.prophesy-locked { background: var(--prophesy-sq) !important; }
+
+/* ── MAIN BOARD ── */
+#main-board-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.board-labels {
+  display: flex;
+  width: calc(var(--cell) * 8);
+  justify-content: space-around;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+#main-board {
+  display: grid;
+  grid-template-columns: repeat(8, var(--cell));
+  grid-template-rows: repeat(8, var(--cell));
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 40px rgba(124,58,237,0.3);
+}
+
+.sq {
+  width: var(--cell);
+  height: var(--cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  line-height: 1;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.15s;
+  user-select: none;
+}
+
+.sq.light { background: var(--white-sq); }
+.sq.dark  { background: var(--black-sq); }
+.sq.light:hover { background: var(--white-sq-hover); }
+.sq.dark:hover  { background: var(--black-sq-hover); }
+
+.sq.selected { background: var(--selected) !important; }
+
+.sq.legal-move::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background: var(--legal-dot);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sq.legal-capture { background: rgba(239,68,68,0.3) !important; }
+
+.sq.last-move { background: rgba(124,58,237,0.25) !important; }
+
+.sq.prophesy-locked {
+  background: var(--prophesy-sq) !important;
+  cursor: not-allowed;
+}
+
+.sq.prophesy-locked::before {
+  content: '◈';
+  position: absolute;
+  font-size: 12px;
+  top: 2px;
+  right: 3px;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+/* Piece */
+.piece { pointer-events: none; filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.6)); }
+
+/* ── NARRATIVE ── */
+#narrative-box {
+  width: calc(var(--cell) * 8);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  min-height: 48px;
+}
+
+#narrative-text {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  font-style: italic;
+  line-height: 1.5;
+  transition: opacity 0.3s;
+}
+
+/* ── CHRONICLE ── */
+#chronicle {
+  display: flex;
+  gap: 20px;
+  padding: 16px 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+#move-log h4 {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+#move-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  max-width: 500px;
+}
+
+#move-list li {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: var(--text);
+}
+
+#move-list li.temporal {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── MODAL ── */
+#modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#modal.hidden { display: none; }
+
+#modal-inner {
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 36px 40px;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(124,58,237,0.4);
+  max-width: 380px;
+}
+
+#modal-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 14px;
+  letter-spacing: 0.1em;
+}
+
+#modal-body {
+  color: var(--text-dim);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+#modal-ok {
+  background: var(--accent);
+  border: none;
+  color: white;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+#modal-ok:hover { opacity: 0.85; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  :root { --cell: 44px; --mini-cell: 22px; }
+  #game-area { flex-direction: column; align-items: center; gap: 12px; }
+  aside { min-width: unset; }
+  .sq { font-size: 28px; }
+  #hud { gap: 10px; }
+}
+
+@media (max-width: 480px) {
+  :root { --cell: 38px; --mini-cell: 18px; }
+  .sq { font-size: 22px; }
+  #tokens { display: none; }
+}

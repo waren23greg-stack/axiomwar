@@ -1,0 +1,17 @@
+{
+  "name": "axiomwar",
+  "version": "1.0.0",
+  "description": "Chess reimagined as a causal time engine — Rewind the past, prophesy the future",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "chess.js": "^1.0.0-beta.6"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AXIOMWAR — Causal Time Chess</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <div id="logo">⚔ AXIOMWAR</div>
+      <div id="paradox-container">
+        <span>PARADOX</span>
+        <div id="paradox-bar"><div id="paradox-fill"></div></div>
+        <span id="paradox-value">0%</span>
+      </div>
+      <div id="tokens">
+        <button class="token-btn" id="rewind-btn" title="Rewind: Undo last 2 moves">
+          ↺ REWIND <span id="rewind-count">3</span>
+        </button>
+        <button class="token-btn" id="prophesy-btn" title="Prophesy: Lock a future square">
+          ◈ PROPHESY <span id="prophesy-count">2</span>
+        </button>
+      </div>
+      <div id="turn-indicator">
+        <span id="turn-text">WHITE'S TURN</span>
+      </div>
+    </header>
+
+    <main id="game-area">
+      <aside id="timeline-past">
+        <h3>◂ PAST</h3>
+        <div id="past-board" class="mini-board"></div>
+        <p class="timeline-label">Memory — 2 moves ago</p>
+      </aside>
+
+      <section id="main-board-wrap">
+        <div id="board-labels-top" class="board-labels">
+          <span>a</span><span>b</span><span>c</span><span>d</span>
+          <span>e</span><span>f</span><span>g</span><span>h</span>
+        </div>
+        <div id="main-board"></div>
+        <div id="board-labels-bottom" class="board-labels">
+          <span>a</span><span>b</span><span>c</span><span>d</span>
+          <span>e</span><span>f</span><span>g</span><span>h</span>
+        </div>
+        <div id="narrative-box">
+          <p id="narrative-text">The axioms of war have been set. Make your move.</p>
+        </div>
+      </section>
+
+      <aside id="timeline-future">
+        <h3>FUTURE ▸</h3>
+        <div id="future-board" class="mini-board"></div>
+        <p class="timeline-label">Prophecy — locked squares</p>
+      </aside>
+    </main>
+
+    <footer id="chronicle">
+      <div id="move-log">
+        <h4>⬡ CHRONICLE</h4>
+        <ol id="move-list"></ol>
+      </div>
+      <div id="status-panel">
+        <div id="captured-white"></div>
+        <div id="captured-black"></div>
+      </div>
+    </footer>
+
+    <div id="modal" class="hidden">
+      <div id="modal-inner">
+        <h2 id="modal-title"></h2>
+        <p id="modal-body"></p>
+        <button id="modal-ok">NEW GAME</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
